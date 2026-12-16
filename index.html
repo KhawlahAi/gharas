@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>غِراس | التوأم الرقمي الذكي للتشجير الحضري المستدام</title>
+<title>غِراس | التوأم الرقمي للتشجير الحضري</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -25,8 +25,8 @@
   --accent:#1B4332; --accent-2:#3A7D5C; --accent-soft:#E7EFE9; --sand:#C5B293; --sand-soft:#F2ECE0;
   --text:#162231; --muted:#5C6977; --subtle:#8B95A1; --alert:#B8543B; --alert-soft:#F7E7E1; --amber:#B9832C; --amber-soft:#F6EEDD;
   --on-accent:#FFFFFF; --track:#E9E4D8;
-  --shadow:0 1px 2px rgba(22,34,49,.04),0 6px 20px rgba(22,34,49,.05);
-  --glass:rgba(255,255,255,.74); --glass-border:rgba(255,255,255,.7); --glass-text:#162231;
+  --shadow:0 1px 2px rgba(22,34,49,.04),0 6px 20px rgba(22,34,49,.045);
+  --glass:rgba(255,255,255,.76); --glass-border:rgba(255,255,255,.7); --glass-text:#162231;
 }
 [data-theme="dark"]{
   --bg:#0F1720; --card:#17222F; --card-2:#131D29; --border:#263445; --border-strong:#33465D;
@@ -34,94 +34,86 @@
   --text:#F1EFEA; --muted:#A4AFBC; --subtle:#73839A; --alert:#E07A5F; --alert-soft:rgba(224,122,95,.13); --amber:#E3AE55; --amber-soft:rgba(227,174,85,.12);
   --on-accent:#0B1A14; --track:#263445;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28);
-  --glass:rgba(15,23,32,.70); --glass-border:rgba(255,255,255,.09); --glass-text:#F1EFEA;
+  --glass:rgba(15,23,32,.72); --glass-border:rgba(255,255,255,.09); --glass-text:#F1EFEA;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .35s ease,color .35s ease}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s ease,color .3s ease}
 button,select,input{font-family:inherit;color:inherit}
 .ltr{direction:ltr;unicode-bidi:isolate}
 .num{font-variant-numeric:tabular-nums}
 
 /* Top bar */
-.topbar{position:sticky;top:0;z-index:40;height:68px;display:flex;align-items:center;gap:14px;padding:0 22px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--border)}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.topbar{position:sticky;top:0;z-index:40;min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 24px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .brand>svg{flex-shrink:0}
-.brand-name{font-weight:700;font-size:21px;letter-spacing:-.2px;color:var(--text);line-height:1.1}
-.brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
-.site-select{position:relative;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px 0 34px;border:1px solid var(--border);background:var(--card);border-radius:11px;cursor:pointer;transition:border-color .2s}
+.brand-name{font-weight:700;font-size:20px;letter-spacing:-.2px;color:var(--text);line-height:1}
+
+.nav-tabs{display:flex;align-items:center;gap:4px;background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:4px}
+.nav-item{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:9px;cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:500;border:0;transition:all .2s;background:transparent;white-space:nowrap}
+.nav-item:hover{color:var(--text)}
+.nav-item svg{width:16px;height:16px;flex-shrink:0}
+.nav-item.active{background:var(--accent);color:var(--on-accent);font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.site-select{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 30px;border:1px solid var(--border);background:var(--card);border-radius:10px;cursor:pointer;transition:border-color .2s}
 .site-select:hover{border-color:var(--border-strong)}
-.site-select select{appearance:none;background:transparent;border:0;outline:0;font-size:14px;font-weight:500;cursor:pointer;max-width:290px;padding-inline-end:4px}
+.site-select select{appearance:none;background:transparent;border:0;outline:0;font-size:13.5px;font-weight:500;cursor:pointer;max-width:240px;padding-inline-end:2px}
 .site-select select option{background:var(--card);color:var(--text)}
-.site-select .chev{position:absolute;left:10px;pointer-events:none;color:var(--muted)}
-.site-select svg{width:17px;height:17px;color:var(--accent-2)}
-.icon-btn{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);border-radius:11px;cursor:pointer;transition:all .2s}
+.site-select .chev{position:absolute;left:9px;pointer-events:none;color:var(--muted)}
+.site-select svg{width:16px;height:16px;color:var(--accent-2)}
+.icon-btn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);border-radius:10px;cursor:pointer;transition:all .2s}
 .icon-btn:hover{border-color:var(--border-strong);background:var(--card-2)}
-.icon-btn svg{width:19px;height:19px}
+.icon-btn svg{width:18px;height:18px}
 [data-theme="light"] .ic-sun{display:none}
 [data-theme="dark"] .ic-moon{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:11px;font-size:14px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap}
-.btn svg{width:17px;height:17px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn svg{width:16px;height:16px}
 .btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .btn-ghost{background:var(--card);border-color:var(--border);color:var(--text)}
 .btn-ghost:hover{border-color:var(--accent-2);color:var(--accent-2)}
 [data-theme="dark"] .btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
-.btn-sm{height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-sm{height:34px;padding:0 11px;font-size:12.5px;border-radius:9px}
+.link-btn{background:transparent;border:0;color:var(--muted);font-size:12.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border-radius:7px;transition:color .2s}
+.link-btn:hover{color:var(--accent-2)}
+.link-btn svg{width:14px;height:14px}
 
-/* Shell */
-.shell{display:flex;min-height:calc(100vh - 68px)}
-.sidebar{width:262px;flex-shrink:0;border-inline-end:1px solid var(--border);background:var(--card);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s}
-.nav-label{font-size:11px;font-weight:600;color:var(--subtle);letter-spacing:.3px;padding:6px 12px 8px}
-.nav-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;cursor:pointer;color:var(--muted);font-size:14px;font-weight:500;border:1px solid transparent;transition:all .2s;background:transparent;text-align:start;width:100%}
-.nav-item:hover{background:var(--card-2);color:var(--text)}
-.nav-item .nav-num{font-size:11px;font-weight:600;color:var(--subtle);width:22px;font-variant-numeric:tabular-nums}
-.nav-item svg{width:18px;height:18px;flex-shrink:0}
-.nav-item.active{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 18%,transparent)}
-.nav-item.active .nav-num{color:var(--accent)}
-.side-card{margin-top:auto;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--card-2)}
-.side-card .t{font-size:12px;color:var(--muted)}
-.side-card .v{font-size:14px;font-weight:600;margin-top:4px}
-.ring{--v:70;width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--v)*1%),var(--track) 0);display:grid;place-items:center;flex-shrink:0}
-.ring>span{width:42px;height:42px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;font-size:13px;font-weight:700}
-#scrim{display:none}
-main{flex:1;min-width:0;padding:28px 32px 56px}
-
-/* Views */
-.view{display:none;animation:fadeIn .45s ease}
+/* Main */
+main{max-width:1280px;margin:0 auto;padding:24px 24px 48px}
+main.wide{max-width:1460px;padding:16px 20px 20px}
+.view{display:none;animation:fadeIn .35s ease}
 .view.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
-.eyebrow{font-size:12px;font-weight:600;color:var(--accent-2);letter-spacing:.3px;display:flex;align-items:center;gap:8px}
-[data-theme="dark"] .eyebrow{color:var(--accent)}
-.eyebrow:before{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
-h1.title{font-size:26px;font-weight:700;margin:8px 0 4px;letter-spacing:-.3px}
-.lead{color:var(--muted);font-size:14px;margin:0;max-width:720px;line-height:1.8}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);transition:background .35s,border-color .35s}
-.card-pad{padding:20px}
-.card-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin:0 0 16px}
-.card-title svg{width:18px;height:18px;color:var(--accent-2)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.view-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+h1.title{font-size:22px;font-weight:700;margin:0;letter-spacing:-.2px}
+.sub-muted{font-size:13.5px;color:var(--muted);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);transition:background .3s,border-color .3s}
+.card-pad{padding:22px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.card-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;margin:0}
+.card-title svg{width:17px;height:17px;color:var(--accent-2)}
 [data-theme="dark"] .card-title svg{color:var(--accent)}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 11px;border-radius:999px;background:var(--sand-soft);color:var(--text);border:1px solid var(--border)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--sand-soft);color:var(--text);border:1px solid var(--border)}
 .pill svg{width:14px;height:14px}
 
-/* KPI */
-.kpi{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
-.kpi-top{display:flex;align-items:center;justify-content:space-between}
-.kpi-label{font-size:13px;color:var(--muted);font-weight:500}
-.kpi-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
-.kpi-icon svg{width:18px;height:18px}
-.kpi-icon.sand{background:var(--sand-soft);color:#8E7650}
-[data-theme="dark"] .kpi-icon.sand{color:var(--sand)}
-.kpi-icon.alert{background:var(--alert-soft);color:var(--alert)}
-.kpi-value{font-size:27px;font-weight:700;letter-spacing:-.4px;line-height:1}
-.kpi-value small{font-size:14px;font-weight:500;color:var(--muted);margin-inline-start:4px}
-.kpi-foot{font-size:12px;color:var(--subtle)}
+/* View 1 */
+.v1-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:start}
+.ring{--v:70;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--v)*1%),var(--track) 0);display:grid;place-items:center;flex-shrink:0}
+.ring>span{width:54px;height:54px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:18px;font-weight:700}
+.suit-box{display:flex;align-items:center;gap:16px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+.suit-title{font-size:13px;color:var(--muted);font-weight:500}
+.suit-desc{font-size:14px;font-weight:600;margin-top:4px;line-height:1.7}
+.top-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sp-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
+.sp-chip span{opacity:.8;font-weight:500}
 
 /* Controls */
 .field{margin-bottom:18px}
-.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.field:last-child{margin-bottom:0}
+.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .field-label{font-size:13px;font-weight:600;color:var(--text)}
 .field-val{font-size:13px;font-weight:600;color:var(--accent-2);background:var(--accent-soft);padding:3px 9px;border-radius:7px}
 [data-theme="dark"] .field-val{color:var(--accent)}
@@ -133,7 +125,7 @@ input[type=range].rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;h
 input[type=range].rng::-webkit-slider-thumb:hover{transform:scale(1.15)}
 input[type=range].rng::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--accent-2)}
 .range-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--subtle);margin-top:6px}
-.seg{display:inline-flex;background:var(--card-2);border:1px solid var(--border);border-radius:11px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap}
 .seg button svg{width:15px;height:15px}
 .seg button:hover{color:var(--text)}
@@ -142,77 +134,58 @@ input[type=range].rng::-moz-range-thumb{width:14px;height:14px;border-radius:50%
 .seg.full{display:flex}.seg.full button{flex:1;justify-content:center}
 
 /* Stress bars */
-.stress{margin-bottom:15px}
-.stress-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:7px}
-.stress-head .l{display:flex;align-items:center;gap:8px;font-weight:500}
-.stress-head .l svg{width:16px;height:16px;color:var(--muted)}
+.stress{margin-bottom:14px}
+.stress:last-child{margin-bottom:0}
+.stress-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:6px}
+.stress-head .l{display:flex;align-items:center;gap:7px;font-weight:500}
+.stress-head .l svg{width:15px;height:15px;color:var(--muted)}
 .stress-head .r{font-weight:600;font-size:12px}
-.bar{height:8px;border-radius:8px;background:var(--track);overflow:hidden}
-.bar>i{display:block;height:100%;border-radius:8px;transition:width .6s cubic-bezier(.2,.8,.2,1),background .4s}
+.bar{height:7px;border-radius:8px;background:var(--track);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:8px;transition:width .5s cubic-bezier(.2,.8,.2,1),background .3s}
 .lvl-low{color:var(--accent-2)} [data-theme="dark"] .lvl-low{color:var(--accent)}
 .lvl-mid{color:var(--amber)} .lvl-high{color:var(--alert)}
-.ai-box{border:1px solid color-mix(in srgb,var(--accent-2) 30%,var(--border));background:linear-gradient(160deg,var(--accent-soft),var(--card) 70%);border-radius:12px;padding:18px}
-.ai-head{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;margin-bottom:10px}
-.ai-dot{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
-.ai-dot svg{width:16px;height:16px}
-.ai-live{margin-inline-start:auto;font-size:11px;font-weight:600;color:var(--accent-2);display:flex;align-items:center;gap:6px}
-[data-theme="dark"] .ai-live{color:var(--accent)}
-.ai-live:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.ai-text p{font-size:13.5px;line-height:1.9;margin:0 0 8px;color:var(--text)}
-.ai-text p b{font-weight:600}
-.ai-list{list-style:none;margin:0;padding:0}
-.ai-list li{display:flex;gap:9px;font-size:13px;line-height:1.85;color:var(--text);padding:5px 0;border-top:1px dashed var(--border)}
-.ai-list li svg{width:15px;height:15px;flex-shrink:0;margin-top:5px;color:var(--accent-2)}
-[data-theme="dark"] .ai-list li svg{color:var(--accent)}
 
-/* Species cards */
-.species-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.sp-card{display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s,opacity .3s,background .35s}
-.sp-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(22,34,49,.09)}
-.sp-card.off{opacity:.55}
+/* View 2 - Species */
+.density-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sum-strip{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.sum-item .l{font-size:12px;color:var(--muted)}
+.sum-item .v{font-size:18px;font-weight:700;margin-top:2px}
+.sum-item .v small{font-size:12px;color:var(--muted);font-weight:500}
+
+.species-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+.sp-card{display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s,opacity .25s}
+.sp-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(22,34,49,.08)}
+.sp-card.off{opacity:.52}
 .sp-card.off .portrait img{filter:grayscale(.85)}
-.portrait{position:relative;display:block;width:100%;aspect-ratio:1/1.08;border:0;padding:0;cursor:zoom-in;background:radial-gradient(circle at 50% 42%,#F7F4EE,#DCD5C6);overflow:hidden}
-.portrait img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,filter .3s}
+.portrait{position:relative;display:block;width:100%;aspect-ratio:1/1.02;border:0;padding:0;cursor:zoom-in;background:radial-gradient(circle at 50% 42%,#F7F4EE,#DCD5C6);overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease,filter .3s}
 .portrait:hover img{transform:scale(1.04)}
-.portrait .skel{position:absolute;inset:0;display:grid;place-items:center;color:#8f8676;font-size:12px}
-.score-badge{position:absolute;top:12px;right:12px;padding:6px 10px;border-radius:10px;font-weight:700;font-size:15px;color:#fff;display:flex;align-items:baseline;gap:5px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.score-badge small{font-size:10.5px;font-weight:500;opacity:.9}
-.portrait-cta{position:absolute;bottom:12px;left:12px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.86);color:#162231;display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px);opacity:0;transform:translateY(4px);transition:all .25s}
+.portrait .skel{position:absolute;inset:0;display:grid;place-items:center}
+.score-badge{position:absolute;top:11px;right:11px;padding:5px 10px;border-radius:9px;font-weight:700;font-size:14px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.portrait-cta{position:absolute;bottom:11px;left:11px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.88);color:#162231;display:flex;align-items:center;gap:5px;backdrop-filter:blur(6px);opacity:0;transform:translateY(4px);transition:all .2s}
 .portrait-cta svg{width:14px;height:14px}
 .portrait:hover .portrait-cta{opacity:1;transform:none}
-.sp-body{padding:16px;display:flex;flex-direction:column;gap:13px;flex:1}
-.sp-name{font-size:17px;font-weight:700;margin:0}
-.sp-sci{font-size:12px;color:var(--muted);font-style:italic;margin-top:2px;text-align:right}
+.sp-body{padding:15px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sp-name{font-size:16px;font-weight:700;margin:0}
 .sp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.sp-stat{background:var(--card-2);border:1px solid var(--border);border-radius:9px;padding:8px 6px;text-align:center}
-.sp-stat .v{font-weight:700;font-size:14px}
+.sp-stat{background:var(--card-2);border:1px solid var(--border);border-radius:9px;padding:7px 4px;text-align:center}
+.sp-stat .v{font-weight:700;font-size:13.5px}
 .sp-stat .l{font-size:10.5px;color:var(--muted);margin-top:2px}
-.tol-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.tol-row .bar{flex:1;height:6px}
-.tol-row span:first-child{width:74px}
 .qty-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card-2)}
-.qty button{width:34px;height:34px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--card-2)}
+.qty button{width:32px;height:32px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--muted)}
 .qty button:hover{background:var(--accent-soft);color:var(--accent)}
-.qty button svg{width:15px;height:15px}
-.qty span{min-width:42px;text-align:center;font-weight:700;font-size:14px}
-.switch{position:relative;display:inline-block;width:40px;height:23px;flex-shrink:0}
+.qty button svg{width:14px;height:14px}
+.qty span{min-width:36px;text-align:center;font-weight:700;font-size:13.5px}
+.switch{position:relative;display:inline-block;width:38px;height:22px;flex-shrink:0}
 .switch input{opacity:0;width:0;height:0}
-.switch span{position:absolute;inset:0;background:var(--track);border-radius:23px;cursor:pointer;transition:.25s}
-.switch span:before{content:"";position:absolute;width:17px;height:17px;top:3px;right:3px;background:#fff;border-radius:50%;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch span{position:absolute;inset:0;background:var(--track);border-radius:22px;cursor:pointer;transition:.25s}
+.switch span:before{content:"";position:absolute;width:16px;height:16px;top:3px;right:3px;background:#fff;border-radius:50%;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .switch input:checked+span{background:var(--accent-2)}
-.switch input:checked+span:before{transform:translateX(-17px)}
-.density-bar{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
-.sum-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.sum-tile{border:1px solid var(--border);border-radius:11px;padding:12px 14px;background:var(--card-2)}
-.sum-tile .l{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.sum-tile .l svg{width:14px;height:14px}
-.sum-tile .v{font-size:19px;font-weight:700;margin-top:4px}
-.sum-tile .v small{font-size:12px;color:var(--muted);font-weight:500}
+.switch input:checked+span:before{transform:translateX(-16px)}
 
-/* Twin */
-.twin-wrap{position:relative;height:max(620px,calc(100vh - 210px));border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#cfd8de;box-shadow:var(--shadow)}
+/* Twin (3D styling preserved intact) */
+.twin-wrap{position:relative;height:max(620px,calc(100vh - 104px));border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#cfd8de;box-shadow:var(--shadow)}
 .twin-wrap:fullscreen{height:100vh;border-radius:0;border:0}
 #twinCanvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
 .glass{background:var(--glass);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glass-border);color:var(--glass-text);box-shadow:0 8px 30px rgba(10,20,30,.14)}
@@ -243,7 +216,6 @@ input[type=range].rng::-moz-range-thumb{width:14px;height:14px;border-radius:50%
 .tl-ticks{position:absolute;left:0;right:0;bottom:0;height:14px;font-size:11px;color:var(--muted)}
 .tl-ticks span{position:absolute;transform:translateX(50%);font-weight:600}
 .ctl-group{display:flex;align-items:center;gap:8px}
-.ctl-label{font-size:11px;color:var(--muted);font-weight:600}
 .toggle-chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--card-2);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s}
 .toggle-chip svg{width:16px;height:16px}
 .toggle-chip.on{background:linear-gradient(90deg,#1d4e89,#1f8a8a 35%,#f1c453 70%,#b8543b);color:#fff;border-color:transparent}
@@ -256,59 +228,32 @@ input[type=range].rng::-moz-range-thumb{width:14px;height:14px;border-radius:50%
 .spinner{width:38px;height:38px;border-radius:50%;border:3px solid var(--track);border-top-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* Compare */
-.cmp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.cmp-card{padding:16px}
-.cmp-card .h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:12px}
-.cmp-card .h svg{width:16px;height:16px;color:var(--accent-2)}
-.cmp-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0}
-.cmp-row .k{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.cmp-row .k i{width:8px;height:8px;border-radius:2px;display:inline-block}
-.cmp-row .val{font-weight:700;font-size:16px}
-.cmp-delta{margin-top:8px;padding-top:10px;border-top:1px dashed var(--border);font-size:12px;font-weight:600;color:var(--accent-2);display:flex;align-items:center;gap:6px}
-[data-theme="dark"] .cmp-delta{color:var(--accent)}
-.cmp-delta svg{width:14px;height:14px}
-.chart-box{position:relative;height:330px}
+/* View 4 - Compare */
+.cmp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cmp-card{padding:18px}
+.cmp-card .h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.cmp-card .h svg{width:15px;height:15px;color:var(--accent-2)}
+.cmp-main{font-size:24px;font-weight:700;line-height:1.15;color:var(--text)}
+.cmp-sub{margin-top:8px;font-size:12px;color:var(--muted)}
+.cmp-sub b{color:var(--accent-2);font-weight:600}
+[data-theme="dark"] .cmp-sub b{color:var(--accent)}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.chart-box{position:relative;height:270px}
 table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
-.tbl th{font-weight:600;font-size:12px;color:var(--muted);text-align:start;padding:12px 14px;background:var(--card-2);border-bottom:1px solid var(--border)}
-.tbl td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl th{font-weight:600;font-size:12px;color:var(--muted);text-align:start;padding:11px 16px;background:var(--card-2);border-bottom:1px solid var(--border)}
+.tbl td{padding:11px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
 .tbl tr:last-child td{border-bottom:0}
 .tbl td.good{color:var(--accent-2);font-weight:600}
 [data-theme="dark"] .tbl td.good{color:var(--accent)}
 .tbl td.bad{color:var(--alert);font-weight:500}
-.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px}
-.tag.good{background:var(--accent-soft);color:var(--accent-2)}
-[data-theme="dark"] .tag.good{color:var(--accent)}
-.tag.bad{background:var(--alert-soft);color:var(--alert)}
+.foot-note{margin-top:16px;font-size:12px;color:var(--muted);text-align:center}
+.print-only{display:none}
 
-/* Report */
-.report{max-width:980px;margin:0 auto;padding:40px 44px}
-.rep-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:22px;border-bottom:2px solid var(--accent)}
-.rep-meta{font-size:12px;color:var(--muted);line-height:1.9;text-align:left}
-.rep-sec{margin-top:26px}
-.rep-sec h3{font-size:15px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:10px}
-.rep-sec h3 .n{width:24px;height:24px;border-radius:7px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:12px}
-.rep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.rep-cell{border:1px solid var(--border);border-radius:10px;padding:11px 13px;background:var(--card-2)}
-.rep-cell .l{font-size:11.5px;color:var(--muted)}
-.rep-cell .v{font-size:15px;font-weight:700;margin-top:3px}
-.mix-row{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--border)}
-.mix-row img{width:54px;height:58px;object-fit:cover;border-radius:9px;border:1px solid var(--border);background:#e8e2d6}
-.mix-row .nm{font-weight:600;font-size:14px}
-.mix-row .sc{font-size:11.5px;color:var(--muted);font-style:italic}
-.mix-bar{flex:1;max-width:220px}
-.rep-note{margin-top:28px;padding:14px 16px;border-radius:10px;background:var(--sand-soft);border:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9;display:flex;gap:10px}
-.rep-note svg{width:16px;height:16px;flex-shrink:0;margin-top:4px}
-.verdict{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:12px;background:var(--accent);color:var(--on-accent);margin-top:22px}
-.verdict svg{width:26px;height:26px;flex-shrink:0}
-.verdict .t{font-weight:700;font-size:15px}
-.verdict .d{font-size:13px;opacity:.9;margin-top:2px;line-height:1.7}
-
-/* Modal */
+/* Inspector Modal (3D stage untouched) */
 .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,16,24,.55);backdrop-filter:blur(6px)}
-.modal.open{display:flex;animation:fadeIn .3s ease}
-.modal-panel{width:min(1180px,100%);height:min(760px,100%);background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:360px 1fr;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.ins-info{padding:24px;overflow:auto;border-inline-end:1px solid var(--border);display:flex;flex-direction:column;gap:14px}
+.modal.open{display:flex;animation:fadeIn .25s ease}
+.modal-panel{width:min(1120px,100%);height:min(700px,100%);background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:330px 1fr;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ins-info{padding:24px;overflow:auto;border-inline-end:1px solid var(--border);display:flex;flex-direction:column;gap:16px}
 .ins-stage{position:relative;min-height:0}
 #insCanvas{width:100%;height:100%;display:block;touch-action:none}
 .ins-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
@@ -319,36 +264,30 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
 .ins-readout b{display:block;font-size:16px;color:var(--glass-text);font-weight:700}
 .bot-table{width:100%;border-collapse:collapse;font-size:13px}
 .bot-table td{padding:9px 0;border-bottom:1px solid var(--border)}
-.bot-table td:first-child{color:var(--muted);width:46%}
+.bot-table tr:last-child td{border-bottom:0}
+.bot-table td:first-child{color:var(--muted);width:48%}
 .bot-table td:last-child{font-weight:600}
-.why{background:var(--accent-soft);border-radius:11px;padding:14px;font-size:13px;line-height:1.9}
-.why b{display:flex;align-items:center;gap:7px;margin-bottom:5px;color:var(--accent-2)}
+.why{background:var(--accent-soft);border-radius:11px;padding:13px 14px;font-size:13px;line-height:1.85;margin-top:auto}
+.why b{display:flex;align-items:center;gap:6px;margin-bottom:4px;color:var(--accent-2)}
 [data-theme="dark"] .why b{color:var(--accent)}
-.why b svg{width:16px;height:16px}
+.why b svg{width:15px;height:15px}
 
-.hidden{display:none!important}
-.mt-6{margin-top:24px}
+.mt-5{margin-top:20px}
 
 /* Responsive */
-@media (max-width:1280px){.cmp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:1100px){
-  .sidebar{position:fixed;top:68px;right:0;z-index:60;transform:translateX(100%);box-shadow:-20px 0 40px rgba(0,0,0,.12)}
-  .sidebar.open{transform:none}
-  #scrim.show{display:block;position:fixed;inset:68px 0 0 0;background:rgba(10,16,24,.35);z-index:55}
-  main{padding:22px 18px 48px}
-  .sum-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .density-bar{grid-template-columns:1fr}
-  .modal-panel{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100%}
-  .ins-info{max-height:38vh;border-inline-end:0;border-bottom:1px solid var(--border)}
-}
-@media (min-width:1101px){#menuBtn{display:none}}
-@media (max-width:760px){
-  .brand-sub,.print-label{display:none}
-  .topbar{gap:8px;padding:0 12px}
-  #printTopBtn{padding:0 12px}
-  .site-select select{max-width:150px;font-size:13px}
+@media (max-width:1040px){
+  .topbar{padding:10px 16px}
+  .nav-tabs{order:3;width:100%;justify-content:center;overflow-x:auto}
+  .v1-grid,.charts-grid{grid-template-columns:1fr}
   .cmp-grid{grid-template-columns:1fr 1fr}
-  .rep-grid{grid-template-columns:1fr 1fr}
+  .modal-panel{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100%}
+  .ins-info{max-height:36vh;border-inline-end:0;border-bottom:1px solid var(--border)}
+}
+@media (max-width:760px){
+  main{padding:16px 14px 36px}
+  main.wide{padding:10px}
+  .site-select select{max-width:160px;font-size:12.5px}
+  .nav-item{padding:7px 10px;font-size:12.5px}
   .hud{left:72px;padding:4px}
   .hud-year{width:100%;border-inline-end:0;flex-direction:row;align-items:center;justify-content:space-between;padding:6px 10px}
   .hud-year .y{font-size:19px}.hud-year .s{margin-top:0}
@@ -357,34 +296,31 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
   .cam-btn{width:40px;height:38px}
   .cam-btn .tip{display:none}
   .twin-controls{gap:10px;padding:10px}
-  .report{padding:22px}
-  .hud-stat{min-width:45%}
 }
-
-@media (max-width:520px){.brand .min-w-0{display:none}.site-select{padding:0 8px 0 28px}.site-select select{max-width:150px}}
 
 /* Print */
 @media print{
-  @page{size:A4;margin:11mm}
-  :root,[data-theme="dark"]{--bg:#fff;--card:#fff;--card-2:#FAF8F3;--border:#E4DFD3;--text:#162231;--muted:#5C6977;--accent:#1B4332;--accent-2:#3A7D5C;--accent-soft:#E7EFE9;--sand-soft:#F2ECE0;--on-accent:#fff;--track:#E9E4D8}
+  @page{size:A4;margin:12mm}
+  :root,[data-theme="dark"]{--bg:#fff;--card:#fff;--card-2:#FAF8F3;--border:#E4DFD3;--text:#162231;--muted:#5C6977;--accent:#1B4332;--accent-2:#3A7D5C;--accent-soft:#E7EFE9;--on-accent:#fff;--track:#E9E4D8}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
-  .topbar,.sidebar,#scrim,.no-print,.modal{display:none!important}
-  .view{display:none!important;animation:none}
-  #view-5{display:block!important}
-  main{padding:0}
-  .shell{display:block}
-  .report{box-shadow:none;border:0;padding:0;max-width:none}
-  .rep-sec{break-inside:avoid}
+  .topbar,.no-print,.modal{display:none!important}
+  .view{display:none!important}
+  #view-4{display:block!important}
+  .print-only{display:flex!important;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:18px;border-bottom:2px solid var(--accent)}
+  main{padding:0;max-width:none}
+  .card{box-shadow:none}
+  .cmp-grid{grid-template-columns:repeat(4,1fr)}
+  .charts-grid{grid-template-columns:1fr 1fr}
+  .chart-box{height:210px}
 }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <button id="menuBtn" class="icon-btn" aria-label="القائمة"><i data-lucide="menu"></i></button>
   <div class="brand">
-    <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+    <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
       <rect x="1" y="1" width="46" height="46" rx="12" fill="var(--accent)"/>
       <g fill="none" stroke="#C5B293" stroke-width="1.5" opacity=".95">
         <rect x="13" y="13" width="22" height="22" transform="rotate(45 24 24)"/>
@@ -394,11 +330,16 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
       <path d="M24 25.2c.2-5 3.6-8.1 8.6-8.4-.3 5-3.7 8.2-8.6 8.4z" fill="var(--on-accent)"/>
       <path d="M24 29c-.2-4.2-3.1-6.9-7.4-7.1.2 4.2 3.2 6.9 7.4 7.1z" fill="var(--on-accent)" opacity=".82"/>
     </svg>
-    <div class="min-w-0">
-      <div class="brand-name">غِراس</div>
-      <div class="brand-sub">التوأم الرقمي الذكي للتشجير الحضري المستدام</div>
-    </div>
+    <div class="brand-name">غِراس</div>
   </div>
+
+  <nav class="nav-tabs" aria-label="التنقل">
+    <button class="nav-item active" data-view="1"><i data-lucide="sliders-horizontal"></i>التحليل البيئي</button>
+    <button class="nav-item" data-view="2"><i data-lucide="sprout"></i>ترشيح النباتات</button>
+    <button class="nav-item" data-view="3"><i data-lucide="box"></i>التوأم الرقمي 3D</button>
+    <button class="nav-item" data-view="4"><i data-lucide="chart-line"></i>المقارنة والأثر</button>
+  </nav>
+
   <div class="top-actions">
     <label class="site-select" title="اختيار الموقع">
       <i data-lucide="map-pin"></i>
@@ -408,48 +349,18 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
     <button id="themeBtn" class="icon-btn" title="الوضع الفاتح / الداكن" aria-label="تبديل الوضع">
       <i data-lucide="moon" class="ic-moon"></i><i data-lucide="sun" class="ic-sun"></i>
     </button>
-    <button id="printTopBtn" class="btn btn-primary"><i data-lucide="printer"></i><span class="print-label">طباعة تقرير القرار</span></button>
   </div>
 </header>
 
-<div class="shell">
-  <aside id="sidebar" class="sidebar">
-    <div class="nav-label">مسار القرار</div>
-    <button class="nav-item active" data-view="1"><span class="nav-num">01</span><i data-lucide="scan-search"></i>التحليل البيئي</button>
-    <button class="nav-item" data-view="2"><span class="nav-num">02</span><i data-lucide="sprout"></i>ترشيح النباتات</button>
-    <button class="nav-item" data-view="3"><span class="nav-num">03</span><i data-lucide="box"></i>التوأم الرقمي 3D</button>
-    <button class="nav-item" data-view="4"><span class="nav-num">04</span><i data-lucide="chart-line"></i>التنبؤ والمقارنة</button>
-    <button class="nav-item" data-view="5"><span class="nav-num">05</span><i data-lucide="file-text"></i>تقرير القرار</button>
-    <div class="side-card">
-      <div class="flex items-center gap-3">
-        <div class="ring" id="sideRing" style="--v:70"><span id="sideRingVal">70</span></div>
-        <div class="min-w-0">
-          <div class="t">مؤشر ملاءمة الموقع</div>
-          <div class="v" id="sideSite">—</div>
-        </div>
-      </div>
-      <div class="t" style="margin-top:12px;line-height:1.7" id="sideMix">—</div>
-    </div>
-  </aside>
-  <div id="scrim"></div>
+<main id="main">
+  <!-- VIEW 1 -->
+  <section class="view active" id="view-1"></section>
 
-  <main id="main">
-    <!-- VIEW 1 -->
-    <section class="view active" id="view-1"></section>
+  <!-- VIEW 2 -->
+  <section class="view" id="view-2"></section>
 
-    <!-- VIEW 2 -->
-    <section class="view" id="view-2"></section>
-
-    <!-- VIEW 3 -->
-    <section class="view" id="view-3">
-      <div class="view-head">
-        <div>
-          <div class="eyebrow">03 · التوأم الرقمي 3D</div>
-          <h1 class="title">التوأم الرقمي ثلاثي الأبعاد للموقع</h1>
-          <p class="lead" id="twinLead">محاكاة حيّة لنمو الغطاء الشجري وأثره على الظل والحرارة واستهلاك المياه من 2026 حتى 2040.</p>
-        </div>
-        <span class="pill" id="twinSitePill"><i data-lucide="map-pin"></i><span></span></span>
-      </div>
+  <!-- VIEW 3 (3D Digital Twin — untouched) -->
+  <section class="view" id="view-3">
       <div id="twinWrap" class="twin-wrap">
         <canvas id="twinCanvas" tabindex="0"></canvas>
         <div id="twinLoader" class="twin-loader"><div class="spinner"></div><div>جارٍ بناء التوأم الرقمي للموقع…</div></div>
@@ -504,15 +415,11 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
           <button class="toggle-chip" id="heatBtn"><i data-lucide="layers"></i>طبقة الأثر الحراري</button>
         </div>
       </div>
-    </section>
+  </section>
 
-    <!-- VIEW 4 -->
-    <section class="view" id="view-4"></section>
-
-    <!-- VIEW 5 -->
-    <section class="view" id="view-5"></section>
-  </main>
-</div>
+  <!-- VIEW 4 -->
+  <section class="view" id="view-4"></section>
+</main>
 
 <!-- Inspector modal -->
 <div class="modal" id="inspector" role="dialog" aria-modal="true">
@@ -1789,7 +1696,7 @@ function setTimeOfDay(k) {
 function enterTwin() {
   if (!initTwin()) return;
   TW.visible = true; resizeTwin();
-  $('#twinSitePill span').textContent = site().name;
+  const _pill = $('#twinSitePill span'); if (_pill) _pill.textContent = site().name;
   const loader = $('#twinLoader');
   const needSite = TW.siteId !== site().id, needTrees = TW.scenario !== state.scenario || TW.mixVersion !== state.version;
   if (needSite || needTrees) {
@@ -1865,24 +1772,19 @@ function openInspector(id) {
   INS.cam.position.set(15, 7.5, 20); INS.ctl.target.set(-1, 5, 0); INS.ctl.autoRotate = INS.auto;
   const sc = scores[id];
   $('#insInfo').innerHTML = `
-    <div style="flex-shrink:0;height:230px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(circle at 50% 42%,#F7F4EE,#D8D1C2)">${state.portraits[id] ? `<img src="${state.portraits[id]}" alt="${sp.name}" style="width:100%;height:100%;object-fit:contain">` : ''}</div>
     <div>
-      <div class="eyebrow">معاينة الشجرة عن قرب 3D</div>
-      <h2 style="font-size:24px;font-weight:700;margin:6px 0 2px">${sp.name}</h2>
-      <div class="ltr" style="font-style:italic;color:var(--muted);font-size:13px;text-align:right">${sp.sci}</div>
+      <h2 style="font-size:23px;font-weight:700;margin:0 0 3px">${sp.name}</h2>
+      <div class="ltr" style="font-style:italic;color:var(--muted);font-size:12.5px;text-align:right">${sp.sci}</div>
     </div>
-    <div class="flex gap-2 flex-wrap"><span class="pill" style="background:${scoreColor(sc)};color:#fff;border-color:transparent"><i data-lucide="badge-check"></i>توافق ${sc}% مع ${site().name.split('–')[0].trim()}</span><span class="pill"><i data-lucide="leaf"></i>نوع محلي</span></div>
+    <div><span class="pill" style="background:${scoreColor(sc)};color:#fff;border-color:transparent"><i data-lucide="badge-check"></i>توافق ${sc}% مع الموقع</span></div>
     <table class="bot-table">
-      <tr><td>الاسم العلمي</td><td class="ltr" style="text-align:right;font-style:italic">${sp.sci}</td></tr>
       <tr><td>الارتفاع عند النضج</td><td class="num">${sp.height} م</td></tr>
       <tr><td>قطر المظلة</td><td class="num">${sp.canopy} م</td></tr>
       <tr><td>الاحتياج المائي</td><td class="num">${sp.water} لتر/أسبوع</td></tr>
       <tr><td>تحمّل الحرارة</td><td>${sp.heatLabel}</td></tr>
-      <tr><td>تحمّل الملوحة</td><td>${sp.saltLabel}</td></tr>
       <tr><td>نسبة البقاء</td><td class="num">${sp.survival}%</td></tr>
-      <tr><td>معدل النمو</td><td>${sp.growth}</td></tr>
     </table>
-    <div class="why"><b><i data-lucide="map-pin"></i>سبب ملاءمتها لبيئة حائل</b>${sp.why}</div>`;
+    <div class="why"><b><i data-lucide="map-pin"></i>الملاءمة لبيئة حائل</b>${sp.why}</div>`;
   $('#inspector').classList.add('open'); INS.open = true; icons();
   requestAnimationFrame(resizeIns);
 }
@@ -1895,8 +1797,9 @@ function setInsYear(y) {
 }
 function closeInspector() { $('#inspector').classList.remove('open'); INS.open = false; }
 
+
 /* =========================================================
-   UI rendering
+   UI rendering (Simplified & Clear)
    ========================================================= */
 function setRangeFill(el) { const p = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty('--p', p + '%'); }
 const scoreColor = s => s >= 85 ? '#2D6A4F' : s >= 70 ? '#B9832C' : '#B8543B';
@@ -1906,303 +1809,312 @@ function renderView1() {
   const s = site(), p = state.p;
   $('#view-1').innerHTML = `
   <div class="view-head">
-    <div><div class="eyebrow">01 · التحليل البيئي</div><h1 class="title">تحليل الظروف البيئية للموقع</h1>
-    <p class="lead">يقرأ نموذج غِراس الظروف المناخية والتربة والمياه والميزانية للموقع المختار، ويحوّلها إلى مؤشرات إجهاد بيئي وتشخيص ذكي يوجّه اختيار الأنواع المحلية.</p></div>
-    <span class="pill"><i data-lucide="map-pin"></i>${s.name}</span>
-  </div>
-  <div class="grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
-    <div class="card kpi"><div class="kpi-top"><span class="kpi-label">المساحة</span><span class="kpi-icon"><i data-lucide="land-plot"></i></span></div><div class="kpi-value num">${s.areaLabel}<small>${s.areaUnit}</small></div><div class="kpi-foot">${s.layout === 'street' ? 'مسطح تشجير ≈ 21,600 م²' : 'مسطح قابل للتشجير'}</div></div>
-    <div class="card kpi"><div class="kpi-top"><span class="kpi-label">متوسط الحرارة الصيفية</span><span class="kpi-icon alert"><i data-lucide="thermometer-sun"></i></span></div><div class="kpi-value num" id="k-temp"></div><div class="kpi-foot" id="k-temp-f"></div></div>
-    <div class="card kpi"><div class="kpi-top"><span class="kpi-label">ساعات الشمس</span><span class="kpi-icon sand"><i data-lucide="sun"></i></span></div><div class="kpi-value num" id="k-sun"></div><div class="kpi-foot">إشعاع شمسي يومي مباشر</div></div>
-    <div class="card kpi"><div class="kpi-top"><span class="kpi-label">مؤشر ملاءمة الموقع</span><span class="kpi-icon"><i data-lucide="gauge"></i></span></div><div class="kpi-value num" id="k-suit"></div><div class="bar" style="height:6px"><i id="k-suit-bar"></i></div></div>
-  </div>
-  <div class="grid gap-4 mt-6" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
-    <div class="card card-pad">
-      <h3 class="card-title"><i data-lucide="sliders-horizontal"></i>معاملات الموقع (تحكّم مباشر)</h3>
-      <div class="field"><div class="field-head"><span class="field-label">نوع التربة</span></div>
-        <select class="select" id="in-soil">${Object.entries(SOILS).map(([k, v]) => `<option value="${k}" ${k === p.soil ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>
-      <div class="field"><div class="field-head"><span class="field-label">الحرارة القصوى</span><span class="field-val num" id="v-temp"></span></div>
-        <input type="range" class="rng" id="in-temp" min="34" max="48" step="0.5" value="${p.temp}"><div class="range-scale num"><span>34°م</span><span>48°م</span></div></div>
-      <div class="field"><div class="field-head"><span class="field-label">ساعات الشمس اليومية</span><span class="field-val num" id="v-sun"></span></div>
-        <input type="range" class="rng" id="in-sun" min="6" max="12" step="0.1" value="${p.sun}"><div class="range-scale num"><span>6 ساعات</span><span>12 ساعة</span></div></div>
-      <div class="field"><div class="field-head"><span class="field-label">توفر المياه</span></div>
-        <div class="seg full" id="in-water">${Object.entries(WATERS).map(([k, v]) => `<button data-w="${k}" class="${k === p.water ? 'on' : ''}"><i data-lucide="${k === 'limited' ? 'droplet' : k === 'moderate' ? 'droplets' : 'waves'}"></i>${v.label}</button>`).join('')}</div></div>
-      <div class="field"><div class="field-head"><span class="field-label">الميزانية المعتمدة</span><span class="field-val num" id="v-budget"></span></div>
-        <input type="range" class="rng" id="in-budget" min="50000" max="1000000" step="10000" value="${p.budget}"><div class="range-scale num"><span>50 ألف ريال</span><span>1 مليون ريال</span></div></div>
-      <button class="btn btn-ghost btn-sm" id="resetSite"><i data-lucide="rotate-ccw"></i>استعادة قيم الموقع الأصلية</button>
+    <div>
+      <h1 class="title">التحليل البيئي للموقع</h1>
+      <div class="sub-muted">${s.name}</div>
     </div>
-    <div class="flex flex-col gap-4">
-      <div class="card card-pad">
-        <h3 class="card-title"><i data-lucide="activity"></i>مؤشرات الإجهاد البيئي</h3>
-        <div id="stressBars"></div>
+    <span class="pill"><i data-lucide="land-plot"></i>المساحة: <b class="num">${s.areaLabel} ${s.areaUnit}</b></span>
+  </div>
+  <div class="v1-grid">
+    <div class="card card-pad">
+      <div class="card-head">
+        <h3 class="card-title"><i data-lucide="sliders-horizontal"></i>معاملات الموقع</h3>
+        <button class="link-btn" id="resetSite"><i data-lucide="rotate-ccw"></i>استعادة الافتراضي</button>
       </div>
-      <div class="ai-box" id="aiBox"></div>
+      <div class="field">
+        <div class="field-head"><span class="field-label">نوع التربة</span></div>
+        <select class="select" id="in-soil">${Object.entries(SOILS).map(([k, v]) => `<option value="${k}" ${k === p.soil ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
+      </div>
+      <div class="field">
+        <div class="field-head"><span class="field-label">الحرارة القصوى</span><span class="field-val num" id="v-temp"></span></div>
+        <input type="range" class="rng" id="in-temp" min="34" max="48" step="0.5" value="${p.temp}">
+        <div class="range-scale num"><span>34°م</span><span>48°م</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><span class="field-label">توفر المياه</span></div>
+        <div class="seg full" id="in-water">${Object.entries(WATERS).map(([k, v]) => `<button data-w="${k}" class="${k === p.water ? 'on' : ''}">${v.short}</button>`).join('')}</div>
+      </div>
+      <div class="field">
+        <div class="field-head"><span class="field-label">الميزانية المعتمدة</span><span class="field-val num" id="v-budget"></span></div>
+        <input type="range" class="rng" id="in-budget" min="50000" max="1000000" step="10000" value="${p.budget}">
+        <div class="range-scale num"><span>50 ألف</span><span>1 مليون ريال</span></div>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="suit-box">
+        <div class="ring" id="v1Ring" style="--v:70"><span class="num" id="v1RingVal">70</span></div>
+        <div>
+          <div class="suit-title">مؤشر ملاءمة الموقع للتشجير</div>
+          <div class="suit-desc" id="v1Verdict"></div>
+        </div>
+      </div>
+
+      <div id="stressBars"></div>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+        <div class="field-label">أفضل الأنواع المقترحة</div>
+        <div class="top-chips" id="topChips"></div>
+      </div>
+
+      <div style="margin-top:20px">
+        <button class="btn btn-primary" style="width:100%" id="goStep2">
+          <span>عرض النباتات المرشحة وتعديل الكميات</span>
+          <i data-lucide="arrow-left"></i>
+        </button>
+      </div>
     </div>
   </div>`;
   icons();
-  const bind = (id, key, num = true) => { const el = $('#' + id); el.addEventListener('input', () => { state.p[key] = num ? +el.value : el.value; if (el.type === 'range') setRangeFill(el); onParamsChanged(); }); };
-  bind('in-temp', 'temp'); bind('in-sun', 'sun'); bind('in-budget', 'budget'); bind('in-soil', 'soil', false);
-  $$('#in-water button').forEach(b => b.onclick = () => { state.p.water = b.dataset.w; $$('#in-water button').forEach(x => x.classList.toggle('on', x === b)); onParamsChanged(); });
+  const bind = (id, key, num = true) => {
+    const el = $('#' + id);
+    el.addEventListener('input', () => {
+      state.p[key] = num ? +el.value : el.value;
+      if (el.type === 'range') setRangeFill(el);
+      onParamsChanged();
+    });
+  };
+  bind('in-temp', 'temp'); bind('in-budget', 'budget'); bind('in-soil', 'soil', false);
+  $$('#in-water button').forEach(b => b.onclick = () => {
+    state.p.water = b.dataset.w;
+    $$('#in-water button').forEach(x => x.classList.toggle('on', x === b));
+    onParamsChanged();
+  });
   $('#resetSite').onclick = () => { loadSite(state.siteIdx); renderAll(); };
+  $('#goStep2').onclick = () => goView(2);
   $$('#view-1 .rng').forEach(setRangeFill);
   updateView1();
 }
+
 function updateView1() {
-  const p = state.p, st = stresses(), suit = suitability();
-  $('#k-temp').innerHTML = `${p.temp}<small>°م</small>`; $('#k-temp-f').textContent = p.temp >= 44 ? 'جزيرة حرارية حضرية مرتفعة' : p.temp >= 41 ? 'إجهاد حراري صيفي ملحوظ' : 'نطاق حراري معتدل نسبياً';
-  $('#k-sun').innerHTML = `${n1(p.sun)}<small>ساعة/يوم</small>`;
-  $('#k-suit').innerHTML = `${suit}<small>/ 100</small>`;
-  const sb = $('#k-suit-bar'); sb.style.width = suit + '%'; sb.style.background = scoreColor(suit);
-  $('#v-temp').textContent = p.temp + '°م'; $('#v-sun').textContent = n1(p.sun) + ' ساعة'; $('#v-budget').textContent = sar(p.budget);
-  const rows = [['الإجهاد الحراري', 'flame', st.heat], ['الإجهاد المائي', 'droplets', st.water], ['الملوحة', 'mountain', st.salt], ['الرياح', 'wind', st.wind]];
-  $('#stressBars').innerHTML = rows.map(([l, ic, v]) => { const [t, c, col] = lvl(v); return `<div class="stress"><div class="stress-head"><span class="l"><i data-lucide="${ic}"></i>${l}</span><span class="r ${c}">${t} · ${Math.round(v * 100)}%</span></div><div class="bar"><i style="width:${Math.round(v * 100)}%;background:${col}"></i></div></div>`; }).join('');
-  const dg = diagnostic();
-  $('#aiBox').innerHTML = `<div class="ai-head"><span class="ai-dot"><i data-lucide="sparkles"></i></span>التشخيص الذكي للموقع<span class="ai-live">تحليل حي</span></div>
-    <div class="ai-text"><p><b>${dg.head}</b></p><p>الترشيح الأعلى: ${dg.top.map(s => `<b>${s.name}</b> (${scores[s.id]}%)`).join('، ')}.</p></div>
-    <ul class="ai-list">${dg.items.map(t => `<li><i data-lucide="circle-check"></i><span>${t}</span></li>`).join('')}</ul>`;
-  icons(); updateSide();
+  const p = state.p, st = stresses(), suit = suitability(), dg = diagnostic();
+  $('#v-temp').textContent = p.temp + '°م';
+  $('#v-budget').textContent = sar(p.budget);
+  $('#v1Ring').style.setProperty('--v', suit);
+  $('#v1RingVal').textContent = suit;
+  $('#v1Verdict').textContent = dg.head;
+  const rows = [
+    ['الإجهاد الحراري', 'flame', st.heat],
+    ['الإجهاد المائي', 'droplets', st.water],
+    ['ملوحة التربة', 'mountain', st.salt]
+  ];
+  $('#stressBars').innerHTML = rows.map(([l, ic, v]) => {
+    const [t, c, col] = lvl(v);
+    return `<div class="stress"><div class="stress-head"><span class="l"><i data-lucide="${ic}"></i>${l}</span><span class="r ${c}">${t} · ${Math.round(v * 100)}%</span></div><div class="bar"><i style="width:${Math.round(v * 100)}%;background:${col}"></i></div></div>`;
+  }).join('');
+  $('#topChips').innerHTML = dg.top.map(s => `<span class="sp-chip">${s.name} <span class="num">${scores[s.id]}%</span></span>`).join('');
+  icons();
 }
-function updateSide() {
-  const suit = suitability(); $('#sideRing').style.setProperty('--v', suit); $('#sideRingVal').textContent = suit;
-  $('#sideSite').textContent = site().name.split('–')[0].trim();
-  const t = totals(); $('#sideMix').innerHTML = `<span class="num">${n0(t.trees)}</span> شجرة محلية · <span class="num">${n0(t.water)}</span> م³ مياه/سنة`;
-}
+
 function onParamsChanged() {
-  recompute(); updateView1();
+  recompute();
+  updateView1();
   if (state.view === 2) renderView2();
 }
 
 function renderView2() {
-  const t = totals(), budget = state.p.budget, use = t.cost / budget;
+  const t = totals(), budget = state.p.budget, usePct = Math.round(t.cost / budget * 100);
   $('#view-2').innerHTML = `
   <div class="view-head">
-    <div><div class="eyebrow">02 · ترشيح النباتات</div><h1 class="title">الأنواع المحلية المرشحة بالذكاء الاصطناعي</h1>
-    <p class="lead">تُحسب نسبة التوافق لكل نوع لحظياً من معاملات التحليل البيئي. اضبط الكميات أو استبعد الأنواع، وتابع أثر ذلك على المياه والتكلفة.</p></div>
-    <button class="btn btn-ghost" id="redistribute"><i data-lucide="refresh-ccw"></i>إعادة التوزيع الذكي</button>
+    <div>
+      <h1 class="title">النباتات المحلية المرشحة</h1>
+      <div class="sub-muted">اضبط الكميات أو اضغط على أي شجرة لمعاينتها ثلاثية الأبعاد</div>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap">
+      <button class="btn btn-ghost btn-sm" id="redistribute"><i data-lucide="refresh-ccw"></i>إعادة التوزيع</button>
+      <button class="btn btn-primary btn-sm" id="goStep3"><i data-lucide="box"></i>فتح التوأم الرقمي 3D</button>
+    </div>
   </div>
-  <div class="card card-pad" style="margin-bottom:18px">
+
+  <div class="card card-pad" style="margin-bottom:18px;padding:16px 20px">
     <div class="density-bar">
-      <div><div class="field-label" style="margin-bottom:8px">كثافة الزراعة</div>
-        <div class="seg" id="densitySeg">${Object.entries(DENSITY).map(([k, v]) => `<button data-d="${k}" class="${k === state.density ? 'on' : ''}"><i data-lucide="${k === 'low' ? 'tree-deciduous' : k === 'mid' ? 'trees' : 'grid-3x3'}"></i>${v.label}</button>`).join('')}</div></div>
-      <div class="sum-tiles">
-        <div class="sum-tile"><div class="l"><i data-lucide="trees"></i>إجمالي الأشجار</div><div class="v num">${n0(t.trees)} <small>شجرة</small></div></div>
-        <div class="sum-tile"><div class="l"><i data-lucide="droplets"></i>المياه السنوية (عند النضج)</div><div class="v num">${n0(t.water)} <small>م³</small></div></div>
-        <div class="sum-tile"><div class="l"><i data-lucide="coins"></i>التكلفة التقديرية</div><div class="v num">${n0(t.cost)} <small>ريال</small></div></div>
-        <div class="sum-tile"><div class="l"><i data-lucide="wallet"></i>استخدام الميزانية</div><div class="v num" style="color:${use > 1 ? 'var(--alert)' : 'inherit'}">${Math.round(use * 100)}%</div><div class="bar" style="height:5px;margin-top:6px"><i style="width:${Math.min(100, use * 100)}%;background:${use > 1 ? 'var(--alert)' : 'var(--accent-2)'}"></i></div></div>
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="field-label">كثافة الزراعة</span>
+        <div class="seg" id="densitySeg">${Object.entries(DENSITY).map(([k, v]) => `<button data-d="${k}" class="${k === state.density ? 'on' : ''}">${v.label}</button>`).join('')}</div>
+      </div>
+      <div class="sum-strip">
+        <div class="sum-item"><div class="l">إجمالي الأشجار</div><div class="v num">${n0(t.trees)} <small>شجرة</small></div></div>
+        <div class="sum-item"><div class="l">المياه السنوية</div><div class="v num">${n0(t.water)} <small>م³</small></div></div>
+        <div class="sum-item"><div class="l">التكلفة التقديرية</div><div class="v num" style="color:${usePct > 100 ? 'var(--alert)' : 'inherit'}">${n0(t.cost)} <small>ريال (${usePct}%)</small></div></div>
       </div>
     </div>
   </div>
+
   <div class="species-grid">${[...SPECIES].sort((a, b) => scores[b.id] - scores[a.id]).map(sp => {
     const on = state.include[sp.id], sc = scores[sp.id];
     return `<article class="card sp-card ${on ? '' : 'off'}">
       <button class="portrait" data-inspect="${sp.id}" aria-label="معاينة ${sp.name}">
         ${state.portraits[sp.id] ? `<img src="${state.portraits[sp.id]}" alt="${sp.name}">` : `<span class="skel"><span class="spinner" style="width:26px;height:26px"></span></span>`}
-        <span class="score-badge" style="background:${scoreColor(sc)}">${sc}%<small>توافق</small></span>
-        <span class="portrait-cta"><i data-lucide="rotate-3d"></i>معاينة الشجرة 360°</span>
+        <span class="score-badge num" style="background:${scoreColor(sc)}">${sc}%</span>
+        <span class="portrait-cta"><i data-lucide="rotate-3d"></i>معاينة 360°</span>
       </button>
       <div class="sp-body">
-        <div class="flex justify-between items-start gap-2"><div><h3 class="sp-name">${sp.name}</h3><div class="sp-sci ltr">${sp.sci}</div></div>
-          <label class="switch" title="تضمين في التشكيلة"><input type="checkbox" data-include="${sp.id}" ${on ? 'checked' : ''}><span></span></label></div>
+        <div class="flex justify-between items-center gap-2">
+          <h3 class="sp-name">${sp.name}</h3>
+          <label class="switch" title="تضمين في التشكيلة"><input type="checkbox" data-include="${sp.id}" ${on ? 'checked' : ''}><span></span></label>
+        </div>
         <div class="sp-stats">
           <div class="sp-stat"><div class="v num">${sp.water}</div><div class="l">لتر/أسبوع</div></div>
-          <div class="sp-stat"><div class="v num">${sp.canopy} م</div><div class="l">قطر المظلة</div></div>
-          <div class="sp-stat"><div class="v num">${sp.survival}%</div><div class="l">نسبة البقاء</div></div>
-        </div>
-        <div class="flex flex-col gap-2">
-          <div class="tol-row"><span>تحمّل الحرارة</span><div class="bar"><i style="width:${sp.heat * 100}%;background:var(--amber)"></i></div></div>
-          <div class="tol-row"><span>تحمّل الملوحة</span><div class="bar"><i style="width:${sp.salt * 100}%;background:var(--accent-2)"></i></div></div>
+          <div class="sp-stat"><div class="v num">${sp.canopy} م</div><div class="l">المظلة</div></div>
+          <div class="sp-stat"><div class="v num">${sp.survival}%</div><div class="l">البقاء</div></div>
         </div>
         <div class="qty-row">
-          <div class="qty"><button data-inc="${sp.id}" aria-label="زيادة"><i data-lucide="plus"></i></button><span class="num">${state.qty[sp.id]}</span><button data-dec="${sp.id}" aria-label="إنقاص"><i data-lucide="minus"></i></button></div>
-          <button class="btn btn-ghost btn-sm" data-inspect="${sp.id}"><i data-lucide="rotate-3d"></i>معاينة الشجرة 3D</button>
+          <div class="qty">
+            <button data-inc="${sp.id}" aria-label="زيادة"><i data-lucide="plus"></i></button>
+            <span class="num">${state.qty[sp.id]}</span>
+            <button data-dec="${sp.id}" aria-label="إنقاص"><i data-lucide="minus"></i></button>
+          </div>
+          <button class="btn btn-ghost btn-sm" data-inspect="${sp.id}"><i data-lucide="rotate-3d"></i>معاينة 3D</button>
         </div>
       </div>
-    </article>`; }).join('')}</div>`;
+    </article>`;
+  }).join('')}</div>`;
   icons();
-  $$('#densitySeg button').forEach(b => b.onclick = () => { state.density = b.dataset.d; state.manual = false; recompute(); renderView2(); updateSide(); });
-  $('#redistribute').onclick = () => { state.manual = false; recompute(); renderView2(); updateSide(); };
-  $$('[data-include]').forEach(c => c.onchange = () => { state.include[c.dataset.include] = c.checked; if (!c.checked) state.qty[c.dataset.include] = 0; recompute(); renderView2(); updateSide(); });
-  $$('[data-inc]').forEach(b => b.onclick = () => { const id = b.dataset.inc; state.manual = true; state.include[id] = true; state.qty[id] += 5; recompute(); renderView2(); updateSide(); });
-  $$('[data-dec]').forEach(b => b.onclick = () => { const id = b.dataset.dec; state.manual = true; state.qty[id] = Math.max(0, state.qty[id] - 5); recompute(); renderView2(); updateSide(); });
+  $$('#densitySeg button').forEach(b => b.onclick = () => { state.density = b.dataset.d; state.manual = false; recompute(); renderView2(); });
+  $('#redistribute').onclick = () => { state.manual = false; recompute(); renderView2(); };
+  $('#goStep3').onclick = () => goView(3);
+  $$('[data-include]').forEach(c => c.onchange = () => { state.include[c.dataset.include] = c.checked; if (!c.checked) state.qty[c.dataset.include] = 0; recompute(); renderView2(); });
+  $$('[data-inc]').forEach(b => b.onclick = () => { const id = b.dataset.inc; state.manual = true; state.include[id] = true; state.qty[id] += 5; recompute(); renderView2(); });
+  $$('[data-dec]').forEach(b => b.onclick = () => { const id = b.dataset.dec; state.manual = true; state.qty[id] = Math.max(0, state.qty[id] - 5); recompute(); renderView2(); });
   $$('[data-inspect]').forEach(b => b.onclick = () => openInspector(b.dataset.inspect));
 }
 
 let charts = [];
 function renderView4() {
-  const sim = simulate(), S = sim.smart, U = sim.un, i = 14;
+  const s = site(), sim = simulate(), S = sim.smart, U = sim.un, i = 14;
   const tcoS = S.cum[i], tcoU = U.cum[i], save = (tcoU - tcoS) + (sim.ceS - sim.ceU);
-  const wSave = sim.cwU - sim.cwS;
-  const card = (ic, title, sv, uv, delta) => `<div class="card cmp-card"><div class="h"><i data-lucide="${ic}"></i>${title}</div>
-    <div class="cmp-row"><span class="k"><i style="background:var(--accent-2)"></i>غِراس</span><span class="val num">${sv}</span></div>
-    <div class="cmp-row"><span class="k"><i style="background:var(--alert)"></i>غير مخططة</span><span class="val num" style="color:var(--muted)">${uv}</span></div>
-    <div class="cmp-delta"><i data-lucide="trending-down"></i>${delta}</div></div>`;
+  const wSave = sim.cwU - sim.cwS, wPct = Math.round(wSave / Math.max(1, sim.cwU) * 100);
+  const today = new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
   $('#view-4').innerHTML = `
-  <div class="view-head">
-    <div><div class="eyebrow">04 · التنبؤ والمقارنة</div><h1 class="title">التنبؤ بالأثر 2026 – 2040</h1>
-    <p class="lead">مقارنة تنفيذية بين الزراعة الذكية المدعومة بنموذج غِراس والزراعة التقليدية غير المخططة على مدى 14 عاماً لموقع ${site().name}.</p></div>
-    <span class="pill"><i data-lucide="calendar-range"></i>أفق التنبؤ: 14 سنة</span>
+  <div class="print-only">
+    <div><div style="font-size:20px;font-weight:700">غِراس · ملخص الأثر والمقارنة</div><div style="font-size:13px;color:var(--muted)">${s.name}</div></div>
+    <div style="font-size:12px;color:var(--muted)">${today} · أفق التنبؤ 2026–2040</div>
   </div>
+  <div class="view-head no-print">
+    <div>
+      <h1 class="title">المقارنة والأثر المتوقع (2026 – 2040)</h1>
+      <div class="sub-muted">الزراعة الذكية (غِراس) مقابل الزراعة التقليدية غير المخططة</div>
+    </div>
+    <button class="btn btn-primary btn-sm" id="printBtn"><i data-lucide="printer"></i>طباعة الملخص</button>
+  </div>
+
   <div class="cmp-grid">
-    ${card('thermometer-sun', 'خفض الحرارة المحيطة', negT(S.dT[i]), negT(U.dT[i]), `أبرد بـ ${n1(S.dT[i] - U.dT[i])}°م بحلول 2040`)}
-    ${card('droplets', 'استهلاك المياه التراكمي', n0(sim.cwS) + ' م³', n0(sim.cwU) + ' م³', `وفر ${n0(wSave)} م³ (${Math.round(wSave / sim.cwU * 100)}%)`)}
-    ${card('shield-check', 'نسبة البقاء', n0(S.surv[i]) + '%', n0(U.surv[i]) + '%', `+${n0(S.surv[i] - U.surv[i])} نقطة مئوية`)}
-    ${card('wallet', 'الوفر المالي وطاقة التبريد', sar(sim.ceS), sar(sim.ceU), `صافي أفضلية ${sar(save)}`)}
-    ${card('leaf', 'إنتاج الأكسجين السنوي', n1(S.o2[i]) + ' طن', n1(U.o2[i]) + ' طن', `${n1(S.o2[i] / Math.max(0.1, U.o2[i]))}× إنتاجية`)}
+    <div class="card cmp-card">
+      <div class="h"><i data-lucide="thermometer-sun"></i>خفض الحرارة (2040)</div>
+      <div class="cmp-main num">${negT(S.dT[i])}</div>
+      <div class="cmp-sub">مقابل ${negT(U.dT[i])} · <b>أبرد بـ ${n1(S.dT[i] - U.dT[i])}°م</b></div>
+    </div>
+    <div class="card cmp-card">
+      <div class="h"><i data-lucide="droplets"></i>وفر المياه (14 سنة)</div>
+      <div class="cmp-main num">${wPct}%</div>
+      <div class="cmp-sub">وفر تراكمي <b>${n0(wSave)} م³</b></div>
+    </div>
+    <div class="card cmp-card">
+      <div class="h"><i data-lucide="shield-check"></i>نسبة البقاء (2040)</div>
+      <div class="cmp-main num">${n0(S.surv[i])}%</div>
+      <div class="cmp-sub">مقابل ${n0(U.surv[i])}% · <b>+${n0(S.surv[i] - U.surv[i])} نقطة</b></div>
+    </div>
+    <div class="card cmp-card">
+      <div class="h"><i data-lucide="wallet"></i>الوفر المالي الصافي</div>
+      <div class="cmp-main num">${sar(save)}</div>
+      <div class="cmp-sub">طاقة تبريد وصيانة خلال 14 سنة</div>
+    </div>
   </div>
-  <div class="grid gap-4 mt-6" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))">
-    <div class="card card-pad"><h3 class="card-title"><i data-lucide="chart-line"></i>تطور تغطية الظل وانخفاض الحرارة (2026–2040)</h3><div class="chart-box"><canvas id="chartLine"></canvas></div></div>
-    <div class="card card-pad"><h3 class="card-title"><i data-lucide="droplets"></i>استهلاك المياه السنوي وتكلفة الاستبدال والصيانة</h3><div class="chart-box"><canvas id="chartBar"></canvas></div></div>
+
+  <div class="charts-grid">
+    <div class="card card-pad">
+      <h3 class="card-title" style="margin-bottom:14px"><i data-lucide="trees"></i>تطور تغطية الظل (%)</h3>
+      <div class="chart-box"><canvas id="chartLine"></canvas></div>
+    </div>
+    <div class="card card-pad">
+      <h3 class="card-title" style="margin-bottom:14px"><i data-lucide="droplets"></i>استهلاك المياه السنوي (م³)</h3>
+      <div class="chart-box"><canvas id="chartBar"></canvas></div>
+    </div>
   </div>
-  <div class="card mt-6" style="overflow:hidden">
-    <div class="card-pad" style="padding-bottom:6px"><h3 class="card-title" style="margin:0"><i data-lucide="scale"></i>جدول المقارنة التفصيلي</h3></div>
-    <div style="overflow-x:auto"><table class="tbl">
-      <thead><tr><th>المعيار</th><th>الزراعة الذكية (غِراس)</th><th>الزراعة غير المخططة</th><th>الأفضلية</th></tr></thead>
-      <tbody>
-        <tr><td>تنوّع الأنواع</td><td class="good">${activeMix().length} أنواع محلية مختارة بالذكاء الاصطناعي</td><td class="bad">نوع واحد (زراعة أحادية)</td><td><span class="tag good">غِراس</span></td></tr>
-        <tr><td>التباعد والكثافة</td><td class="good">تباعد مدروس وفق قطر المظلة (${DENSITY[state.density].label})</td><td class="bad">تباعد عشوائي غير منتظم</td><td><span class="tag good">غِراس</span></td></tr>
-        <tr><td>أسلوب الري</td><td class="good">تنقيط ذكي مجدول بحساسات رطوبة</td><td class="bad">ري سطحي بالغمر</td><td><span class="tag good">غِراس</span></td></tr>
-        <tr><td>نسبة البقاء (2040)</td><td class="good num">${n0(S.surv[i])}%</td><td class="bad num">${n0(U.surv[i])}%</td><td><span class="tag good">+${n0(S.surv[i] - U.surv[i])} نقطة</span></td></tr>
-        <tr><td>تغطية الظل (2040)</td><td class="good num">${n0(S.cover[i])}%</td><td class="bad num">${n0(U.cover[i])}%</td><td><span class="tag good">${n1(S.cover[i] / Math.max(1, U.cover[i]))}×</span></td></tr>
-        <tr><td>خفض الحرارة المحيطة (2040)</td><td class="good num">${negT(S.dT[i])}</td><td class="bad num">${negT(U.dT[i])}</td><td><span class="tag good">${n1(S.dT[i] - U.dT[i])}°م</span></td></tr>
-        <tr><td>استهلاك المياه السنوي (2040)</td><td class="good num">${n0(S.water[i])} م³</td><td class="bad num">${n0(U.water[i])} م³</td><td><span class="tag good">−${Math.round((1 - S.water[i] / U.water[i]) * 100)}%</span></td></tr>
-        <tr><td>التكلفة الإجمالية للملكية (14 سنة)</td><td class="num">${sar(tcoS)}</td><td class="num">${sar(tcoU)}</td><td><span class="tag ${tcoS <= tcoU ? 'good' : 'bad'}">${tcoS <= tcoU ? 'وفر ' + sar(tcoU - tcoS) : 'استثمار إضافي ' + sar(tcoS - tcoU)}</span></td></tr>
-        <tr><td>وفر طاقة التبريد التراكمي</td><td class="good num">${sar(sim.ceS)}</td><td class="bad num">${sar(sim.ceU)}</td><td><span class="tag good">+${sar(sim.ceS - sim.ceU)}</span></td></tr>
-      </tbody></table></div>
-  </div>`;
-  icons(); drawCharts();
+
+  <div class="card mt-5" style="overflow:hidden">
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>المعيار</th><th>غِراس (الزراعة الذكية)</th><th>الزراعة غير المخططة</th></tr></thead>
+        <tbody>
+          <tr><td>تنوّع الأنواع</td><td class="good">${activeMix().length} أنواع محلية مختارة</td><td class="bad">نوع واحد (زراعة أحادية)</td></tr>
+          <tr><td>تغطية الظل (2040)</td><td class="good num">${n0(S.cover[i])}%</td><td class="bad num">${n0(U.cover[i])}%</td></tr>
+          <tr><td>خفض الحرارة (2040)</td><td class="good num">${negT(S.dT[i])}</td><td class="bad num">${negT(U.dT[i])}</td></tr>
+          <tr><td>نسبة البقاء (2040)</td><td class="good num">${n0(S.surv[i])}%</td><td class="bad num">${n0(U.surv[i])}%</td></tr>
+          <tr><td>استهلاك المياه التراكمي (14 سنة)</td><td class="good num">${n0(sim.cwS)} م³</td><td class="bad num">${n0(sim.cwU)} م³</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="foot-note">ملاحظة: الأرقام أعلاه تقديرات محاكاة استرشادية أولية وتُعاير ببيانات الموقع الميدانية قبل التنفيذ.</div>`;
+  icons();
+  $('#printBtn').onclick = () => window.print();
+  drawCharts();
 }
+
 function drawCharts() {
   if (!window.Chart) return;
   charts.forEach(c => c.destroy()); charts = [];
-  const sim = simulate(), txt = cssVar('--muted'), grid = cssVar('--border'), acc = cssVar('--accent-2'), alert = cssVar('--alert'), sand = cssVar('--sand'), card = cssVar('--card'), text = cssVar('--text');
+  const sim = simulate(), txt = cssVar('--muted'), grid = cssVar('--border'), acc = cssVar('--accent-2'), alert = cssVar('--alert'), card = cssVar('--card'), text = cssVar('--text');
   const accBright = document.documentElement.dataset.theme === 'dark' ? cssVar('--accent') : acc;
   Chart.defaults.font.family = '"IBM Plex Sans Arabic", sans-serif'; Chart.defaults.color = txt;
-  const tip = { rtl: true, textDirection: 'rtl', backgroundColor: card, titleColor: text, bodyColor: text, borderColor: grid, borderWidth: 1, padding: 12, boxPadding: 5, titleFont: { weight: '600' } };
+  const tip = { rtl: true, textDirection: 'rtl', backgroundColor: card, titleColor: text, bodyColor: text, borderColor: grid, borderWidth: 1, padding: 10 };
   const legend = { rtl: true, textDirection: 'rtl', position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 14, font: { size: 12 } } };
+
   const ctx1 = $('#chartLine').getContext('2d');
-  const grad = ctx1.createLinearGradient(0, 0, 0, 300); grad.addColorStop(0, accBright + '55'); grad.addColorStop(1, accBright + '05');
+  const grad = ctx1.createLinearGradient(0, 0, 0, 260); grad.addColorStop(0, accBright + '44'); grad.addColorStop(1, accBright + '04');
   charts.push(new Chart(ctx1, {
     type: 'line',
     data: { labels: sim.years, datasets: [
-      { label: 'تغطية الظل – غِراس', data: sim.smart.cover, borderColor: accBright, backgroundColor: grad, fill: true, tension: .38, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, yAxisID: 'y' },
-      { label: 'تغطية الظل – غير مخططة', data: sim.un.cover, borderColor: alert, backgroundColor: alert + '18', fill: true, tension: .38, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, yAxisID: 'y' },
-      { label: 'خفض الحرارة – غِراس', data: sim.smart.dT, borderColor: accBright, borderDash: [6, 5], fill: false, tension: .38, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, yAxisID: 'y1' },
-      { label: 'خفض الحرارة – غير مخططة', data: sim.un.dT, borderColor: sand, borderDash: [6, 5], fill: false, tension: .38, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, yAxisID: 'y1' }] },
+      { label: 'غِراس', data: sim.smart.cover, borderColor: accBright, backgroundColor: grad, fill: true, tension: .38, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5 },
+      { label: 'غير مخططة', data: sim.un.cover, borderColor: alert, backgroundColor: alert + '14', fill: true, tension: .38, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5 }
+    ] },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-      plugins: { legend, tooltip: { ...tip, callbacks: { title: it => 'سنة ' + it[0].label, label: c => ` ${c.dataset.label}: ${c.dataset.yAxisID === 'y' ? n0(c.parsed.y) + '%' : n1(c.parsed.y) + '°م'}` } } },
-      scales: { x: { reverse: true, grid: { display: false }, ticks: { maxRotation: 0 } },
-        y: { position: 'right', min: 0, grid: { color: grid }, title: { display: true, text: 'تغطية الظل (%)' }, ticks: { callback: v => v + '%' } },
-        y1: { position: 'left', min: 0, max: 4, grid: { display: false }, title: { display: true, text: 'خفض الحرارة (°م)' }, ticks: { callback: v => v + '°' } } } }
+      plugins: { legend, tooltip: { ...tip, callbacks: { title: it => 'سنة ' + it[0].label, label: c => ` ${c.dataset.label}: ${n0(c.parsed.y)}%` } } },
+      scales: {
+        x: { reverse: true, grid: { display: false }, ticks: { maxRotation: 0 } },
+        y: { position: 'right', min: 0, grid: { color: grid }, ticks: { callback: v => v + '%' } }
+      } }
   }));
+
   const idx = [0, 4, 9, 14], yrs = idx.map(i => String(sim.years[i]));
   charts.push(new Chart($('#chartBar'), {
     type: 'bar',
     data: { labels: yrs, datasets: [
-      { label: 'المياه – غِراس (م³)', data: idx.map(i => sim.smart.water[i]), backgroundColor: accBright, borderRadius: 6, yAxisID: 'y', barPercentage: .8, categoryPercentage: .7 },
-      { label: 'المياه – غير مخططة (م³)', data: idx.map(i => sim.un.water[i]), backgroundColor: alert, borderRadius: 6, yAxisID: 'y', barPercentage: .8, categoryPercentage: .7 },
-      { label: 'الاستبدال والصيانة – غِراس (ريال)', data: idx.map(i => sim.smart.annual[i]), backgroundColor: accBright + '66', borderColor: accBright, borderWidth: 1.5, borderRadius: 6, yAxisID: 'y1', barPercentage: .8, categoryPercentage: .7 },
-      { label: 'الاستبدال والصيانة – غير مخططة (ريال)', data: idx.map(i => sim.un.annual[i]), backgroundColor: sand + '99', borderColor: sand, borderWidth: 1.5, borderRadius: 6, yAxisID: 'y1', barPercentage: .8, categoryPercentage: .7 }] },
+      { label: 'غِراس', data: idx.map(i => sim.smart.water[i]), backgroundColor: accBright, borderRadius: 6, barPercentage: .7, categoryPercentage: .6 },
+      { label: 'غير مخططة', data: idx.map(i => sim.un.water[i]), backgroundColor: alert, borderRadius: 6, barPercentage: .7, categoryPercentage: .6 }
+    ] },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-      plugins: { legend, tooltip: { ...tip, callbacks: { title: it => 'سنة ' + it[0].label, label: c => ` ${c.dataset.label.split(' (')[0]}: ${c.dataset.yAxisID === 'y' ? n0(c.parsed.y) + ' م³' : sar(c.parsed.y)}` } } },
-      scales: { x: { reverse: true, grid: { display: false } },
-        y: { position: 'right', beginAtZero: true, grid: { color: grid }, title: { display: true, text: 'المياه السنوية (م³)' } },
-        y1: { position: 'left', beginAtZero: true, grid: { display: false }, title: { display: true, text: 'التكلفة السنوية (ريال)' }, ticks: { callback: v => n0(v / 1000) + ' ألف' } } } }
+      plugins: { legend, tooltip: { ...tip, callbacks: { title: it => 'سنة ' + it[0].label, label: c => ` ${c.dataset.label}: ${n0(c.parsed.y)} م³` } } },
+      scales: {
+        x: { reverse: true, grid: { display: false } },
+        y: { position: 'right', beginAtZero: true, grid: { color: grid } }
+      } }
   }));
-}
-
-function renderView5() {
-  const s = site(), p = state.p, sim = simulate(), t = totals(), mix = activeMix(), S = sim.smart, U = sim.un, suit = suitability();
-  const tcoS = S.cum[14], tcoU = U.cum[14], benefit = (tcoU - tcoS) + (sim.ceS - sim.ceU), roi = benefit / Math.max(1, sim.initS) * 100;
-  const today = new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
-  const ref = 'GHR-' + s.id.toUpperCase() + '-' + new Date().getFullYear() + '-' + String(state.version).padStart(3, '0');
-  const ms = [0, 4, 9, 14];
-  $('#view-5').innerHTML = `
-  <div class="view-head no-print">
-    <div><div class="eyebrow">05 · تقرير القرار</div><h1 class="title">ملخص القرار التنفيذي</h1><p class="lead">موجز قابل للطباعة يلخّص الموقع والمعاملات والتشكيلة النباتية المقترحة والأثر المتوقع والعائد المالي.</p></div>
-    <button class="btn btn-primary" id="printBtn"><i data-lucide="printer"></i>طباعة / حفظ كملف PDF</button>
-  </div>
-  <article class="card report">
-    <div class="rep-head">
-      <div class="flex items-center gap-3">
-        <svg width="46" height="46" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#1B4332"/><g fill="none" stroke="#C5B293" stroke-width="1.5"><rect x="13" y="13" width="22" height="22" transform="rotate(45 24 24)"/><rect x="13" y="13" width="22" height="22"/></g><path d="M24 35.5V22.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M24 25.2c.2-5 3.6-8.1 8.6-8.4-.3 5-3.7 8.2-8.6 8.4z" fill="#fff"/><path d="M24 29c-.2-4.2-3.1-6.9-7.4-7.1.2 4.2 3.2 6.9 7.4 7.1z" fill="#fff" opacity=".82"/></svg>
-        <div><div style="font-size:12px;color:var(--muted)">غِراس · التوأم الرقمي الذكي للتشجير الحضري المستدام</div><div style="font-size:22px;font-weight:700">تقرير القرار التنفيذي</div><div style="font-size:14px;color:var(--accent-2);font-weight:600">${s.name}</div></div>
-      </div>
-      <div class="rep-meta"><div>التاريخ: <b>${today}</b></div><div>المرجع: <b class="ltr">${ref}</b></div><div>أفق التنبؤ: <b>2026 – 2040</b></div></div>
-    </div>
-    <div class="verdict"><i data-lucide="badge-check"></i><div><div class="t">التوصية: اعتماد سيناريو الزراعة الذكية (غِراس) للتنفيذ</div><div class="d">مؤشر ملاءمة الموقع ${suit}/100 · خفض متوقع للحرارة المحيطة ${n1(S.dT[14])}°م · نسبة بقاء ${n0(S.surv[14])}% · وفر مائي ${Math.round((1 - sim.cwS / sim.cwU) * 100)}% مقارنة بالزراعة غير المخططة.</div></div></div>
-    <div class="rep-sec"><h3><span class="n">1</span>المعاملات البيئية للموقع</h3>
-      <div class="rep-grid">
-        <div class="rep-cell"><div class="l">المساحة</div><div class="v num">${s.areaLabel} ${s.areaUnit}</div></div>
-        <div class="rep-cell"><div class="l">نوع التربة</div><div class="v">${SOILS[p.soil].label}</div></div>
-        <div class="rep-cell"><div class="l">الحرارة القصوى</div><div class="v num">${p.temp}°م</div></div>
-        <div class="rep-cell"><div class="l">ساعات الشمس</div><div class="v num">${n1(p.sun)} ساعة/يوم</div></div>
-        <div class="rep-cell"><div class="l">توفر المياه</div><div class="v">${WATERS[p.water].label}</div></div>
-        <div class="rep-cell"><div class="l">الميزانية المعتمدة</div><div class="v num">${sar(p.budget)}</div></div>
-        <div class="rep-cell"><div class="l">كثافة الزراعة</div><div class="v">${DENSITY[state.density].label}</div></div>
-        <div class="rep-cell"><div class="l">مؤشر الملاءمة</div><div class="v num">${suit} / 100</div></div>
-      </div></div>
-    <div class="rep-sec"><h3><span class="n">2</span>التشكيلة النباتية المحلية المعتمدة</h3>
-      ${mix.length ? mix.map(m => `<div class="mix-row">${state.portraits[m.sp.id] ? `<img src="${state.portraits[m.sp.id]}" alt="">` : '<img alt="">'}<div style="min-width:150px"><div class="nm">${m.sp.name}</div><div class="sc ltr" style="text-align:right">${m.sp.sci}</div></div>
-        <div class="mix-bar"><div class="bar" style="height:7px"><i style="width:${m.qty / t.trees * 100}%;background:var(--accent-2)"></i></div></div>
-        <div class="num" style="width:90px;font-weight:700">${n0(m.qty)} شجرة</div><div class="num" style="width:90px;color:var(--muted);font-size:13px">توافق ${m.score}%</div><div class="num" style="width:110px;color:var(--muted);font-size:13px">${n0(m.qty * m.sp.water * 52 / 1000 * .82)} م³/سنة</div></div>`).join('') : '<p style="color:var(--muted)">لم تُحدَّد أنواع بعد.</p>'}
-      <div class="rep-grid" style="margin-top:12px;grid-template-columns:repeat(3,1fr)">
-        <div class="rep-cell"><div class="l">إجمالي الأشجار</div><div class="v num">${n0(t.trees)} شجرة</div></div>
-        <div class="rep-cell"><div class="l">المياه السنوية عند النضج</div><div class="v num">${n0(t.water)} م³</div></div>
-        <div class="rep-cell"><div class="l">تكلفة التوريد والزراعة والري</div><div class="v num">${sar(t.cost)}</div></div>
-      </div></div>
-    <div class="rep-sec"><h3><span class="n">3</span>توقعات الأثر 2026 – 2040</h3>
-      <table class="tbl" style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
-        <thead><tr><th>المؤشر</th>${ms.map(i => `<th class="num">${sim.years[i]}</th>`).join('')}</tr></thead>
-        <tbody>
-          <tr><td>تغطية الظل</td>${ms.map(i => `<td class="num">${n0(S.cover[i])}%</td>`).join('')}</tr>
-          <tr><td>خفض الحرارة المحيطة</td>${ms.map(i => `<td class="num">${negT(S.dT[i])}</td>`).join('')}</tr>
-          <tr><td>استهلاك المياه السنوي</td>${ms.map(i => `<td class="num">${n0(S.water[i])} م³</td>`).join('')}</tr>
-          <tr><td>نسبة البقاء</td>${ms.map(i => `<td class="num">${n0(S.surv[i])}%</td>`).join('')}</tr>
-          <tr><td>إنتاج الأكسجين</td>${ms.map(i => `<td class="num">${n1(S.o2[i])} طن</td>`).join('')}</tr>
-        </tbody></table></div>
-    <div class="rep-sec"><h3><span class="n">4</span>العائد المالي على الاستثمار</h3>
-      <div class="rep-grid">
-        <div class="rep-cell"><div class="l">الاستثمار الأولي (غِراس)</div><div class="v num">${sar(sim.initS)}</div></div>
-        <div class="rep-cell"><div class="l">التكلفة الإجمالية 14 سنة</div><div class="v num">${sar(tcoS)}</div></div>
-        <div class="rep-cell"><div class="l">وفر طاقة التبريد التراكمي</div><div class="v num">${sar(sim.ceS)}</div></div>
-        <div class="rep-cell"><div class="l">صافي الأفضلية مقابل غير المخططة</div><div class="v num" style="color:var(--accent-2)">${sar(benefit)}</div></div>
-        <div class="rep-cell"><div class="l">العائد على الاستثمار</div><div class="v num">${n0(roi)}%</div></div>
-        <div class="rep-cell"><div class="l">سنة استرداد الفارق الاستثماري</div><div class="v num">${sim.payback || 'بعد 2040'}</div></div>
-        <div class="rep-cell"><div class="l">الوفر المائي التراكمي</div><div class="v num">${n0(sim.cwU - sim.cwS)} م³</div></div>
-        <div class="rep-cell"><div class="l">تكلفة غير المخططة 14 سنة</div><div class="v num">${sar(tcoU)}</div></div>
-      </div></div>
-    <div class="rep-note"><i data-lucide="info"></i><div>ملاحظة منهجية: تمثّل الأرقام والمؤشرات في هذه النسخة الأولية تقديرات محاكاة استرشادية مبنية على نماذج بيئية أولية، وتُعاير ببيانات الموقع الميدانية ومراجعة المختص البيئي قبل التنفيذ الميداني.</div></div>
-  </article>`;
-  icons();
-  $('#printBtn').onclick = () => window.print();
 }
 
 function refreshPortraits() {
   if (state.view === 2) renderView2();
-  if (state.view === 5) renderView5();
 }
 function renderAll() {
   renderView1();
   if (state.view === 2) renderView2();
   if (state.view === 4) renderView4();
-  if (state.view === 5) renderView5();
   if (state.view === 3) enterTwin();
-  updateSide();
 }
 function goView(n) {
   state.view = n;
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + n));
   $$('.nav-item').forEach(b => b.classList.toggle('active', +b.dataset.view === n));
+  $('#main').classList.toggle('wide', n === 3);
   TW.visible = false;
   if (n === 1) updateView1();
   if (n === 2) renderView2();
   if (n === 3) enterTwin();
   if (n === 4) renderView4();
-  if (n === 5) renderView5();
   if (n !== 3 && state.playing) setPlaying(false);
-  closeSidebar(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function closeSidebar() { $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
 
 /* =========================================================
    Wiring
@@ -2211,15 +2123,12 @@ function wire() {
   $('#siteSelect').innerHTML = SITES.map((s, i) => `<option value="${i}">${s.name}</option>`).join('');
   $('#siteSelect').onchange = e => { loadSite(+e.target.value); renderAll(); };
   $$('.nav-item').forEach(b => b.onclick = () => goView(+b.dataset.view));
-  $('#menuBtn').onclick = () => { $('#sidebar').classList.toggle('open'); $('#scrim').classList.toggle('show'); };
-  $('#scrim').onclick = closeSidebar;
   $('#themeBtn').onclick = () => {
     const d = document.documentElement, nt = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.theme = nt;
     try { localStorage.setItem('ghiras-theme', nt); } catch (e) { }
     if (state.view === 4) drawCharts(); setInsBackground();
   };
-  $('#printTopBtn').onclick = () => { goView(5); setTimeout(() => window.print(), 350); };
-  // twin controls
+  // twin controls (untouched)
   const yr = $('#yearRange'); setRangeFill(yr);
   yr.addEventListener('input', () => { state.year = +yr.value; setRangeFill(yr); updateHUD(); updateGrowth(); });
   $('#playBtn').onclick = () => { if (!state.playing && state.year >= 2039.99) state.year = 2026; setPlaying(!state.playing); };
@@ -2229,7 +2138,7 @@ function wire() {
   $$('.cam-btn[data-cam]').forEach(b => b.onclick = () => setCamera(b.dataset.cam));
   $('#fsBtn').onclick = () => { const w = $('#twinWrap'); if (!document.fullscreenElement) (w.requestFullscreen || w.webkitRequestFullscreen).call(w); else document.exitFullscreen(); };
   document.addEventListener('fullscreenchange', () => { $('#fsBtn').innerHTML = `<i data-lucide="${document.fullscreenElement ? 'minimize' : 'maximize'}"></i><span class="tip">${document.fullscreenElement ? 'إنهاء ملء الشاشة' : 'ملء الشاشة'}</span>`; icons(); setTimeout(resizeTwin, 60); });
-  // inspector
+  // inspector (untouched)
   $('#insClose').onclick = closeInspector;
   $('#inspector').addEventListener('click', e => { if (e.target.id === 'inspector') closeInspector(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && INS.open) closeInspector(); });
@@ -2242,7 +2151,7 @@ function wire() {
    ========================================================= */
 (async function boot() {
   try { const t = localStorage.getItem('ghiras-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) { }
-  loadSite(0); wire(); renderView1(); updateSide(); icons();
+  loadSite(0); wire(); renderView1(); icons();
   await (document.fonts ? document.fonts.ready.catch(() => { }) : Promise.resolve());
   setTimeout(async () => {
     try { await renderPortraits(); } catch (e) { console.warn('Portrait rendering unavailable:', e); }
